@@ -142,7 +142,7 @@ function ProjectCard({ project: p, lang, featured }: { project: Project; lang: L
             featured ? 'aspect-[16/9] md:aspect-auto md:absolute md:inset-0 md:h-full' : 'aspect-[16/9]'
           }`}
         />
-        <figcaption className="eyebrow absolute top-3 left-3 px-2 py-1 rounded-md bg-bg/80 backdrop-blur text-[10.5px]">
+        <figcaption className="eyebrow absolute top-3 right-3 px-2 py-1 rounded-md bg-bg/80 backdrop-blur text-[10.5px]">
           {img.kind === 'screenshot' ? t.screenshot : t.diagram}
         </figcaption>
       </figure>
