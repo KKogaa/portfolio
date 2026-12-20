@@ -1,11 +1,27 @@
+import photo240 from './assets/andres-240.webp'
+import photo480 from './assets/andres-480.webp'
+import comecuenta800 from './assets/projects/comecuenta-800.webp'
+import comecuenta1560 from './assets/projects/comecuenta-1560.webp'
+import extractoDiagram from './assets/projects/extracto.svg'
+import inquilinkDiagram from './assets/projects/inquilink.svg'
+import toktopDiagram from './assets/projects/toktop.svg'
+import rioDiagram from './assets/projects/rio.svg'
+import witsDiagram from './assets/projects/wits.svg'
+
 export const translations = {
   en: {
     nav: { home: 'Home', experience: 'Experience', projects: 'Projects', education: 'Education', skills: 'Skills', contact: 'Contact' },
     hero: {
-      subtitle: 'Backend Java Software Engineer',
-      tagline: 'Computer Engineering graduate. I design and build scalable backend systems and cloud infrastructure for fintech, telecom, and e-commerce.',
-      primaryBtn: 'Experience',
-      secondaryBtn: 'Contact Me',
+      eyebrow: 'Backend engineer · Lima, Peru',
+      role: 'I build backend systems for fintech.',
+      intro: 'Java, Quarkus and Azure. At BCP’s innovation center I work on the backend for remittances, a WhatsApp AI assistant and bank reconciliation.',
+      cv: 'Download CV',
+      contact: 'Get in touch',
+      facts: [
+        { value: '4+', label: 'years in backend' },
+        { value: '3', label: 'industries: fintech, telecom, e-commerce' },
+        { value: 'C1', label: 'English · TOEFL iBT 103' },
+      ],
     },
     experience: {
       title: 'Experience',
@@ -22,6 +38,12 @@ export const translations = {
           'Deployed and operated cloud infrastructure on Azure: Container Apps, Functions, Redis, Service Bus, Key Vault, and B2C.',
           'Drove technical decisions in cross-functional Agile teams through architecture reviews and sprint planning.',
         ],
+        highlights: [
+          'BCP Altoque: backend for a WhatsApp AI assistant on Azure AI Foundry that lets customers send money and access a credit card by chat.',
+          'Tesora: automated reconciliation of Open Banking movements against SUNAT SIRE e-receipts, replacing a manual back-office process.',
+          'SendSei: backend services for cross-border money transfers.',
+          'Quarkus and Python microservices on Azure Container Apps, Functions, Service Bus and Redis.',
+        ],
         tech: ['Java', 'Quarkus', 'Python', 'Azure', 'Azure AI Foundry', 'GitHub Copilot', 'Redis', 'Azure Service Bus', 'Open Banking', 'SUNAT SIRE', 'DAPR'],
       },
       ntt: {
@@ -35,6 +57,11 @@ export const translations = {
           'Designed microservices with hexagonal architecture, keeping business logic decoupled from infrastructure.',
           'Integrated the Kushki payment gateway and Remitee APIs to process international transfers end to end.',
           'Built a serverless backend on Azure Functions (TypeScript), using Redis Cache for low-latency data access.',
+        ],
+        highlights: [
+          'Embedded at BCP’s innovation center to build SendSei: remittances from Peru to the US, Spain, Colombia and Chile.',
+          'Hexagonal microservices integrating Kushki payments and Remitee transfers.',
+          'Serverless backend on Azure Functions (TypeScript) with Redis caching.',
         ],
         tech: ['TypeScript', 'Azure Functions', 'Azure B2C', 'Redis', 'Kushki', 'Remitee', 'Airtable'],
       },
@@ -50,6 +77,11 @@ export const translations = {
           'Built billing verification tooling with multi-cycle validation to reduce invoicing errors.',
           'Developed REST APIs for transaction reporting and set up CI/CD pipelines with Jenkins.',
         ],
+        highlights: [
+          'Reactive receipt generation and delivery for Bitel Fiber with Spring WebFlux.',
+          'Invoice and receipt reporting to SUNAT, Peru’s tax authority.',
+          'Promotion subscriptions for mobile lines and multi-cycle billing checks.',
+        ],
         tech: ['Java', 'Spring WebFlux', 'Struts', 'Oracle', 'Jenkins', 'CI/CD'],
       },
       tiendada: {
@@ -62,6 +94,11 @@ export const translations = {
           'Integrated the Izipay payment gateway to enable online transactions for e-commerce stores.',
           'Built analytics dashboards and KPI metrics services to surface business insights.',
         ],
+        highlights: [
+          'Promotion engine for dynamic pricing rules.',
+          'Izipay payment gateway for online stores.',
+          'Analytics dashboards and KPI services.',
+        ],
         tech: ['Java', 'Spring WebFlux', 'React', 'PostgreSQL', 'AWS', 'Izipay', 'Bitbucket Pipelines'],
       },
       pucp: {
@@ -70,6 +107,9 @@ export const translations = {
         location: 'Lima, Peru',
         period: '08/2021 – 12/2021',
         bullets: ['Built a full-stack student support platform with Java, Spring Boot, React, and AWS to improve academic assistance workflows.'],
+        highlights: [
+          'Full-stack student support platform with Spring Boot, React and AWS.',
+        ],
         tech: ['Java', 'Spring Boot', 'React', 'AWS'],
       },
     },
@@ -84,13 +124,15 @@ export const translations = {
       certsTitle: 'Certifications & Awards',
     },
     projects: {
-      title: 'Side Projects',
-      intro: 'Things I build outside work, all open source on GitHub.',
+      title: 'Side projects',
+      intro: 'Open source, built outside work.',
       code: 'Code',
       live: 'Live site',
+      screenshot: 'Live site',
+      diagram: 'Architecture',
     },
-    skills: { title: 'Skills & Technologies' },
-    contact: { title: 'Get In Touch' },
+    skills: { title: 'Skills' },
+    contact: { title: 'Get in touch', email: 'Email me' },
     cv: {
       title: 'Download CV',
       note: 'Harvard format · PDF',
@@ -108,15 +150,21 @@ export const translations = {
       relevant: 'Relevant coursework',
     },
     a11y: { skip: 'Skip to content', switchLang: 'Ver en español', menu: 'Menu', mainNav: 'Main' },
-    footer: 'Built with React + TypeScript + Tailwind.',
+    footer: 'Built with React, TypeScript and Tailwind.',
   },
   es: {
     nav: { home: 'Inicio', experience: 'Experiencia', projects: 'Proyectos', education: 'Educación', skills: 'Habilidades', contact: 'Contacto' },
     hero: {
-      subtitle: 'Backend Java Software Engineer',
-      tagline: 'Bachiller en Ingeniería Informática. Diseño y construyo sistemas backend escalables e infraestructura cloud para fintech, telecomunicaciones y e-commerce.',
-      primaryBtn: 'Experiencia',
-      secondaryBtn: 'Contáctame',
+      eyebrow: 'Ingeniero backend · Lima, Perú',
+      role: 'Construyo sistemas backend para fintech.',
+      intro: 'Java, Quarkus y Azure. En el centro de innovación del BCP trabajo en el backend de remesas, un asistente de IA en WhatsApp y conciliación bancaria.',
+      cv: 'Descargar CV',
+      contact: 'Contáctame',
+      facts: [
+        { value: '4+', label: 'años en backend' },
+        { value: '3', label: 'industrias: fintech, telecom, e-commerce' },
+        { value: 'C1', label: 'Inglés · TOEFL iBT 103' },
+      ],
     },
     experience: {
       title: 'Experiencia',
@@ -133,6 +181,12 @@ export const translations = {
           'Desplegué y operé infraestructura cloud en Azure: Container Apps, Functions, Redis, Service Bus, Key Vault y B2C.',
           'Impulsé decisiones técnicas en equipos Agile multifuncionales mediante revisiones de arquitectura y planificación de sprints.',
         ],
+        highlights: [
+          'BCP Altoque: backend de un asistente de IA en WhatsApp sobre Azure AI Foundry para enviar dinero y acceder a una tarjeta de crédito por chat.',
+          'Tesora: conciliación automática de movimientos de Open Banking contra comprobantes de SUNAT SIRE, en lugar de un proceso manual de back-office.',
+          'SendSei: servicios backend para transferencias internacionales de dinero.',
+          'Microservicios en Quarkus y Python sobre Azure Container Apps, Functions, Service Bus y Redis.',
+        ],
         tech: ['Java', 'Quarkus', 'Python', 'Azure', 'Azure AI Foundry', 'GitHub Copilot', 'Redis', 'Azure Service Bus', 'Open Banking', 'SUNAT SIRE', 'DAPR'],
       },
       ntt: {
@@ -146,6 +200,11 @@ export const translations = {
           'Diseñé microservicios con arquitectura hexagonal, manteniendo la lógica de negocio desacoplada de la infraestructura.',
           'Integré la pasarela de pagos Kushki y las APIs de Remitee para procesar transferencias internacionales de extremo a extremo.',
           'Construí un backend serverless con Azure Functions (TypeScript), usando Redis Cache para acceso a datos de baja latencia.',
+        ],
+        highlights: [
+          'Asignado al centro de innovación del BCP para construir SendSei: remesas desde Perú a EE.UU., España, Colombia y Chile.',
+          'Microservicios hexagonales integrados con pagos Kushki y transferencias Remitee.',
+          'Backend serverless en Azure Functions (TypeScript) con caché en Redis.',
         ],
         tech: ['TypeScript', 'Azure Functions', 'Azure B2C', 'Redis', 'Kushki', 'Remitee', 'Airtable'],
       },
@@ -161,6 +220,11 @@ export const translations = {
           'Construí herramientas de verificación de facturación con validación multi-ciclo para reducir errores de facturación.',
           'Desarrollé APIs REST para reportes de transacciones y configuré pipelines de CI/CD con Jenkins.',
         ],
+        highlights: [
+          'Generación y envío reactivo de recibos para Bitel Fibra con Spring WebFlux.',
+          'Reporte de facturas y boletas a SUNAT, la autoridad tributaria del Perú.',
+          'Suscripción a promociones para líneas móviles y verificación de facturación multi-ciclo.',
+        ],
         tech: ['Java', 'Spring WebFlux', 'Struts', 'Oracle', 'Jenkins', 'CI/CD'],
       },
       tiendada: {
@@ -173,6 +237,11 @@ export const translations = {
           'Integré la pasarela de pagos Izipay para habilitar transacciones en línea en tiendas de e-commerce.',
           'Construí dashboards analíticos y servicios de métricas por KPIs para generar insights de negocio.',
         ],
+        highlights: [
+          'Motor de promociones con reglas de precios dinámicos.',
+          'Pasarela de pagos Izipay para tiendas online.',
+          'Dashboards analíticos y servicios de KPIs.',
+        ],
         tech: ['Java', 'Spring WebFlux', 'React', 'PostgreSQL', 'AWS', 'Izipay', 'Bitbucket Pipelines'],
       },
       pucp: {
@@ -181,6 +250,9 @@ export const translations = {
         location: 'Lima, Perú',
         period: '08/2021 – 12/2021',
         bullets: ['Construí una plataforma full-stack de soporte estudiantil con Java, Spring Boot, React y AWS para mejorar los flujos de asistencia académica.'],
+        highlights: [
+          'Plataforma full-stack de soporte estudiantil con Spring Boot, React y AWS.',
+        ],
         tech: ['Java', 'Spring Boot', 'React', 'AWS'],
       },
     },
@@ -196,12 +268,14 @@ export const translations = {
     },
     projects: {
       title: 'Proyectos personales',
-      intro: 'Lo que construyo fuera del trabajo, todo de código abierto en GitHub.',
+      intro: 'Código abierto, hechos fuera del trabajo.',
       code: 'Código',
       live: 'Sitio en vivo',
+      screenshot: 'Sitio en vivo',
+      diagram: 'Arquitectura',
     },
-    skills: { title: 'Habilidades y Tecnologías' },
-    contact: { title: 'Contacto' },
+    skills: { title: 'Habilidades' },
+    contact: { title: 'Contacto', email: 'Escríbeme' },
     cv: {
       title: 'Descargar CV',
       note: 'Formato Harvard · PDF',
@@ -219,7 +293,7 @@ export const translations = {
       relevant: 'Cursos relevantes',
     },
     a11y: { skip: 'Saltar al contenido', switchLang: 'View in English', menu: 'Menú', mainNav: 'Principal' },
-    footer: 'Construido con React + TypeScript + Tailwind.',
+    footer: 'Hecho con React, TypeScript y Tailwind.',
   },
 } as const
 
@@ -245,6 +319,16 @@ export const certificates: { en: string; es: string }[] = [
   { en: '2nd place — ScientOne Hackathon', es: '2do puesto — Hackathon ScientOne' },
 ]
 
+export type ProjectImage = {
+  src: string
+  srcSet?: string
+  width: number
+  height: number
+  /** A screenshot of the running product, or a diagram drawn from the repository's README and code. */
+  kind: 'screenshot' | 'diagram'
+  alt: { en: string; es: string }
+}
+
 export type Project = {
   name: string
   desc: { en: string; es: string }
@@ -253,64 +337,126 @@ export type Project = {
   repo: string
   /** Public URL of a running deployment, when there is one anyone can open. */
   live?: string
+  image: ProjectImage
 }
 
-/** Newest and most representative first. Each entry is described from its own repository's README. */
+/** Newest and most representative first; the first one is shown wide. Each entry is described from its own repository. */
 export const projects: Project[] = [
   {
     name: 'comecuenta',
     desc: {
-      en: 'Restaurant discounts for BCP and Scotiabank payroll accounts in Peru, showing the promos valid today with filters by bank, city, tier and minimum discount. A scraper collects the banks’ public promo feeds, and an MCP server makes the data available to AI assistants.',
-      es: 'Descuentos en restaurantes para cuentas sueldo BCP y Scotiabank en Perú, mostrando las promos vigentes hoy con filtros por banco, ciudad, nivel y descuento mínimo. Un scraper recoge los feeds públicos de promociones de los bancos y un servidor MCP expone los datos a asistentes de IA.',
+      en: 'Today’s restaurant discounts for BCP and Scotiabank payroll accounts in Peru, filterable by bank, city and discount. A scraper reads the banks’ public promo feeds and an MCP server serves the data to AI assistants.',
+      es: 'Los descuentos en restaurantes de hoy para cuentas sueldo BCP y Scotiabank en Perú, con filtros por banco, ciudad y descuento. Un scraper lee los feeds públicos de los bancos y un servidor MCP entrega los datos a asistentes de IA.',
     },
     tech: ['TypeScript', 'Next.js', 'Node.js', 'MCP', 'Vitest'],
     repo: 'github.com/KKogaa/comecuenta',
     live: 'https://comecuenta.vercel.app',
+    image: {
+      src: comecuenta800,
+      srcSet: `${comecuenta800} 800w, ${comecuenta1560} 1560w`,
+      width: 1560,
+      height: 654,
+      kind: 'screenshot',
+      alt: {
+        en: 'comecuenta home page: a search box and filters for day, bank, city, QORE level and minimum discount.',
+        es: 'Página de inicio de comecuenta: un buscador y filtros por día, banco, ciudad, nivel QORE y descuento mínimo.',
+      },
+    },
   },
   {
     name: 'extracto',
     desc: {
-      en: 'Distributed web scraping platform: a scheduler, a fetch API, Playwright spider workers and a storage service coordinated through a Redis job queue, normalizing products with price history and real-estate listings into MongoDB.',
-      es: 'Plataforma distribuida de web scraping: un scheduler, una API de fetch, workers con Playwright y un servicio de almacenamiento coordinados por una cola en Redis, que normaliza productos con historial de precios y avisos inmobiliarios en MongoDB.',
+      en: 'Distributed web scraper: Playwright workers on a Redis job queue save products with price history and property listings to MongoDB.',
+      es: 'Web scraper distribuido: workers con Playwright sobre una cola en Redis guardan productos con historial de precios y avisos inmobiliarios en MongoDB.',
     },
     tech: ['TypeScript', 'Playwright', 'BullMQ', 'Redis', 'MongoDB', 'Docker', 'Kubernetes'],
     repo: 'github.com/KKogaa/extracto',
+    image: {
+      src: extractoDiagram,
+      width: 800,
+      height: 450,
+      kind: 'diagram',
+      alt: {
+        en: 'Diagram: a scheduler sends plans to the fetch API, which queues jobs in Redis (BullMQ); Playwright spider workers run them and a storage service saves products and listings to MongoDB.',
+        es: 'Diagrama: un scheduler envía planes a la API de fetch, que encola trabajos en Redis (BullMQ); los workers con Playwright los ejecutan y un servicio de almacenamiento guarda productos y avisos en MongoDB.',
+      },
+    },
   },
   {
     name: 'inquilink',
     desc: {
-      en: 'Rent and tenant payment tracking for apartment buildings in Peru, handling several buildings at once, each with its own tenant roster.',
-      es: 'Control de alquileres y pagos de inquilinos para departamentos en Perú, con varios edificios a la vez y un padrón de inquilinos por edificio.',
+      en: 'Rent and tenant payment tracking for apartment buildings in Peru, with a tenant roster per building.',
+      es: 'Control de alquileres y pagos de inquilinos para edificios en Perú, con un padrón de inquilinos por edificio.',
     },
     tech: ['Next.js', 'TypeScript', 'Prisma', 'Turso', 'Clerk', 'Zod', 'Vitest'],
     repo: 'github.com/KKogaa/inquilink',
+    image: {
+      src: inquilinkDiagram,
+      width: 800,
+      height: 450,
+      kind: 'diagram',
+      alt: {
+        en: 'Diagram: a Next.js app with Clerk sign-in stores buildings, tenants and payments through Prisma in a Turso (libSQL) database.',
+        es: 'Diagrama: una app Next.js con inicio de sesión de Clerk guarda edificios, inquilinos y pagos con Prisma en una base Turso (libSQL).',
+      },
+    },
   },
   {
     name: 'toktop',
     desc: {
-      en: 'Like top, but for coding-agent tokens: a terminal dashboard and CLI for Claude Code, Antigravity and OpenCode usage, with tokens per model and time window, estimated cost, cache efficiency and quota headroom.',
-      es: 'Como top, pero para los tokens de agentes de código: dashboard de terminal y CLI para el uso de Claude Code, Antigravity y OpenCode, con tokens por modelo y ventana de tiempo, costo estimado, eficiencia de caché y cuota disponible.',
+      en: 'Like top, for coding-agent tokens: a terminal dashboard and CLI with tokens, cost and quota for Claude Code, Antigravity and OpenCode.',
+      es: 'Como top, para tokens de agentes de código: dashboard de terminal y CLI con tokens, costo y cuota de Claude Code, Antigravity y OpenCode.',
     },
     tech: ['Rust', 'TUI', 'CLI'],
     repo: 'github.com/KKogaa/toktop',
+    image: {
+      src: toktopDiagram,
+      width: 800,
+      height: 450,
+      kind: 'diagram',
+      alt: {
+        en: 'Diagram: toktop (Rust) reads local usage data from Claude Code, Antigravity and OpenCode and shows tokens, cost and quota in a dashboard and a JSON CLI.',
+        es: 'Diagrama: toktop (Rust) lee datos de uso locales de Claude Code, Antigravity y OpenCode y muestra tokens, costo y cuota en un dashboard y una CLI con JSON.',
+      },
+    },
   },
   {
     name: 'rio',
     desc: {
-      en: 'Local HTTP client for debugging and testing APIs straight from OpenAPI documents, with an interactive terminal UI and scriptable commands with JSON output.',
-      es: 'Cliente HTTP local para depurar y probar APIs directamente desde documentos OpenAPI, con una interfaz de terminal interactiva y comandos automatizables con salida JSON.',
+      en: 'Terminal HTTP client that sends requests straight from OpenAPI documents, interactively or as scriptable commands with JSON output.',
+      es: 'Cliente HTTP de terminal que envía peticiones directo desde documentos OpenAPI, de forma interactiva o con comandos automatizables con salida JSON.',
     },
     tech: ['Go', 'OpenAPI', 'TUI', 'CLI'],
     repo: 'github.com/KKogaa/rio',
+    image: {
+      src: rioDiagram,
+      width: 800,
+      height: 450,
+      kind: 'diagram',
+      alt: {
+        en: 'Diagram: rio (Go) lists operations from an OpenAPI document and sends them to an HTTP API, through an interactive TUI or a CLI with JSON output.',
+        es: 'Diagrama: rio (Go) lista operaciones de un documento OpenAPI y las envía a una API HTTP, desde una TUI interactiva o una CLI con salida JSON.',
+      },
+    },
   },
   {
     name: 'wits',
     desc: {
-      en: 'Image search engine that finds images from a text or an image query: a Go search service, a Python service that turns images and text into vectors, and Elasticsearch, with MinIO for storage.',
-      es: 'Motor de búsqueda de imágenes a partir de un texto o de otra imagen: un servicio de búsqueda en Go, un servicio en Python que convierte imágenes y texto en vectores, y Elasticsearch, con MinIO como almacenamiento.',
+      en: 'Image search by text or by image: a Go search service, a Python service that turns both into CLIP vectors, Qdrant and MinIO.',
+      es: 'Búsqueda de imágenes por texto o por imagen: un servicio de búsqueda en Go, un servicio en Python que convierte ambos en vectores CLIP, Qdrant y MinIO.',
     },
-    tech: ['Go', 'Python', 'FastAPI', 'Hugging Face', 'Elasticsearch', 'MinIO'],
+    tech: ['Go', 'Python', 'FastAPI', 'Hugging Face', 'CLIP', 'Qdrant', 'MinIO'],
     repo: 'github.com/KKogaa/wits',
+    image: {
+      src: witsDiagram,
+      width: 800,
+      height: 450,
+      kind: 'diagram',
+      alt: {
+        en: 'Diagram: the web app sends searches to image-hunter (Go), which gets CLIP vectors from vectorizeme (Python), queries Qdrant and stores images in MinIO.',
+        es: 'Diagrama: la app web envía búsquedas a image-hunter (Go), que obtiene vectores CLIP de vectorizeme (Python), consulta Qdrant y guarda imágenes en MinIO.',
+      },
+    },
   },
 ]
 
@@ -330,6 +476,16 @@ export const headline: { en: string; es: string } = {
 export const summary: { en: string; es: string } = {
   en: 'I build fintech products at the innovation center of BCP, Peru’s largest bank: cross-border remittances across four countries, a conversational AI assistant on WhatsApp, and an automated reconciliation platform.',
   es: 'Desarrollo productos fintech en el centro de innovación del BCP: remesas internacionales en cuatro países, un asistente de IA conversacional en WhatsApp y una plataforma de conciliación automatizada.',
+}
+
+/** Profile photo for the hero, cropped square and shown as a circle. */
+export const photo = {
+  src: photo480,
+  srcSet: `${photo240} 240w, ${photo480} 480w`,
+  alt: {
+    en: 'Andrés Koga smiling with his arms crossed in an open-plan office.',
+    es: 'Andrés Koga sonriendo con los brazos cruzados en una oficina abierta.',
+  },
 }
 
 export const profile = {
