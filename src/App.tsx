@@ -373,11 +373,15 @@ function App() {
           <div className="mx-auto max-w-5xl">
             <SectionHeader index={2} title={t.projects.title} intro={t.projects.intro} />
             <div className="grid md:grid-cols-2 gap-5">
-              {projects.map((p, i) => (
-                <Reveal key={p.name} delay={i === 0 ? 0 : ((i - 1) % 2) * 80} className={i === 0 ? 'md:col-span-2' : 'h-full'}>
-                  <ProjectCard project={p} lang={lang} featured={i === 0} />
-                </Reveal>
-              ))}
+              {projects.map((p, i) => {
+                // The first card is wide; so is a last card that would otherwise sit alone in its row.
+                const wide = i === 0 || (i === projects.length - 1 && (projects.length - 1) % 2 === 1)
+                return (
+                  <Reveal key={p.name} delay={wide ? 0 : ((i - 1) % 2) * 80} className={wide ? 'md:col-span-2' : 'h-full'}>
+                    <ProjectCard project={p} lang={lang} featured={wide} />
+                  </Reveal>
+                )
+              })}
             </div>
           </div>
         </section>
