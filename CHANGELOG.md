@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.0] - 2026-12-20
+
+### Added
+- Microsoft Certified: Azure AI Fundamentals (AI-901), on the page and in the PDF CV
+- AI skills group (Azure AI Foundry, MCP, Hugging Face, CLIP, Qdrant, Claude Code, GitHub Copilot)
+- dotagents and specflow side projects, with architecture diagrams
+
+### Changed
+- Hero pitch now mentions AI
+- Cloud & Infra and DevOps skills merged into one Cloud & DevOps group
+
 ## [0.5.0] - 2026-12-20
 
 ### Changed
