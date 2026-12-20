@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-20
+
+### Changed
+- Redesigned layout: left-aligned hero with a CV download button and three quick facts, numbered sections, a two-column experience timeline, image cards for projects, a compact skills grid and a single contact card
+- New design tokens: softer black, higher-contrast muted text, Inter as a variable font and monospace labels
+- Shorter copy in English and Spanish; the page uses new short `highlights` per job, while the PDF CV keeps the full `bullets`
+- wits now lists Qdrant instead of Elasticsearch, matching how its search service is wired
+
+### Added
+- Project images: a screenshot of comecuenta's live site and architecture diagrams for the other projects, drawn from each README (`scripts/project-diagrams.py`)
+- Open Graph image (`public/og.png`) and large-image link previews
+
 ## [0.4.0] - 2026-12-20
 
 ### Added
