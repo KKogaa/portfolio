@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    nav: { home: 'Home', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact' },
+    nav: { home: 'Home', experience: 'Experience', projects: 'Projects', education: 'Education', skills: 'Skills', contact: 'Contact' },
     hero: {
       subtitle: 'Backend Java Software Engineer',
       tagline: 'Computer Engineering graduate. I design and build scalable backend systems and cloud infrastructure for fintech, telecom, and e-commerce.',
@@ -83,6 +83,12 @@ export const translations = {
       },
       certsTitle: 'Certifications & Awards',
     },
+    projects: {
+      title: 'Side Projects',
+      intro: 'Things I build outside work, all open source on GitHub.',
+      code: 'Code',
+      live: 'Live site',
+    },
     skills: { title: 'Skills & Technologies' },
     contact: { title: 'Get In Touch' },
     cv: {
@@ -101,10 +107,11 @@ export const translations = {
       tech: 'Technologies',
       relevant: 'Relevant coursework',
     },
+    a11y: { skip: 'Skip to content', switchLang: 'Ver en español', menu: 'Menu', mainNav: 'Main' },
     footer: 'Built with React + TypeScript + Tailwind.',
   },
   es: {
-    nav: { home: 'Inicio', experience: 'Experiencia', education: 'Educación', skills: 'Habilidades', contact: 'Contacto' },
+    nav: { home: 'Inicio', experience: 'Experiencia', projects: 'Proyectos', education: 'Educación', skills: 'Habilidades', contact: 'Contacto' },
     hero: {
       subtitle: 'Backend Java Software Engineer',
       tagline: 'Bachiller en Ingeniería Informática. Diseño y construyo sistemas backend escalables e infraestructura cloud para fintech, telecomunicaciones y e-commerce.',
@@ -187,6 +194,12 @@ export const translations = {
       },
       certsTitle: 'Certificados y Logros',
     },
+    projects: {
+      title: 'Proyectos personales',
+      intro: 'Lo que construyo fuera del trabajo, todo de código abierto en GitHub.',
+      code: 'Código',
+      live: 'Sitio en vivo',
+    },
     skills: { title: 'Habilidades y Tecnologías' },
     contact: { title: 'Contacto' },
     cv: {
@@ -205,12 +218,13 @@ export const translations = {
       tech: 'Tecnologías',
       relevant: 'Cursos relevantes',
     },
+    a11y: { skip: 'Saltar al contenido', switchLang: 'View in English', menu: 'Menú', mainNav: 'Principal' },
     footer: 'Construido con React + TypeScript + Tailwind.',
   },
 } as const
 
 export type Lang = keyof typeof translations
-export type Section = 'home' | 'experience' | 'education' | 'skills' | 'contact'
+export type Section = 'home' | 'experience' | 'projects' | 'education' | 'skills' | 'contact'
 
 export const skills: { category: { en: string; es: string }; items: string[] }[] = [
   { category: { en: 'Languages', es: 'Lenguajes' }, items: ['Java', 'Python', 'Go', 'TypeScript'] },
@@ -229,6 +243,75 @@ export const certificates: { en: string; es: string }[] = [
     es: 'Data Science and Machine Learning: Making Data-Driven Decisions — MIT IDSS',
   },
   { en: '2nd place — ScientOne Hackathon', es: '2do puesto — Hackathon ScientOne' },
+]
+
+export type Project = {
+  name: string
+  desc: { en: string; es: string }
+  tech: string[]
+  /** Display form, without the scheme, like `profile.github`. */
+  repo: string
+  /** Public URL of a running deployment, when there is one anyone can open. */
+  live?: string
+}
+
+/** Newest and most representative first. Each entry is described from its own repository's README. */
+export const projects: Project[] = [
+  {
+    name: 'comecuenta',
+    desc: {
+      en: 'Restaurant discounts for BCP and Scotiabank payroll accounts in Peru, showing the promos valid today with filters by bank, city, tier and minimum discount. A scraper collects the banks’ public promo feeds, and an MCP server makes the data available to AI assistants.',
+      es: 'Descuentos en restaurantes para cuentas sueldo BCP y Scotiabank en Perú, mostrando las promos vigentes hoy con filtros por banco, ciudad, nivel y descuento mínimo. Un scraper recoge los feeds públicos de promociones de los bancos y un servidor MCP expone los datos a asistentes de IA.',
+    },
+    tech: ['TypeScript', 'Next.js', 'Node.js', 'MCP', 'Vitest'],
+    repo: 'github.com/KKogaa/comecuenta',
+    live: 'https://comecuenta.vercel.app',
+  },
+  {
+    name: 'extracto',
+    desc: {
+      en: 'Distributed web scraping platform: a scheduler, a fetch API, Playwright spider workers and a storage service coordinated through a Redis job queue, normalizing products with price history and real-estate listings into MongoDB.',
+      es: 'Plataforma distribuida de web scraping: un scheduler, una API de fetch, workers con Playwright y un servicio de almacenamiento coordinados por una cola en Redis, que normaliza productos con historial de precios y avisos inmobiliarios en MongoDB.',
+    },
+    tech: ['TypeScript', 'Playwright', 'BullMQ', 'Redis', 'MongoDB', 'Docker', 'Kubernetes'],
+    repo: 'github.com/KKogaa/extracto',
+  },
+  {
+    name: 'inquilink',
+    desc: {
+      en: 'Rent and tenant payment tracking for apartment buildings in Peru, handling several buildings at once, each with its own tenant roster.',
+      es: 'Control de alquileres y pagos de inquilinos para departamentos en Perú, con varios edificios a la vez y un padrón de inquilinos por edificio.',
+    },
+    tech: ['Next.js', 'TypeScript', 'Prisma', 'Turso', 'Clerk', 'Zod', 'Vitest'],
+    repo: 'github.com/KKogaa/inquilink',
+  },
+  {
+    name: 'toktop',
+    desc: {
+      en: 'Like top, but for coding-agent tokens: a terminal dashboard and CLI for Claude Code, Antigravity and OpenCode usage, with tokens per model and time window, estimated cost, cache efficiency and quota headroom.',
+      es: 'Como top, pero para los tokens de agentes de código: dashboard de terminal y CLI para el uso de Claude Code, Antigravity y OpenCode, con tokens por modelo y ventana de tiempo, costo estimado, eficiencia de caché y cuota disponible.',
+    },
+    tech: ['Rust', 'TUI', 'CLI'],
+    repo: 'github.com/KKogaa/toktop',
+  },
+  {
+    name: 'rio',
+    desc: {
+      en: 'Local HTTP client for debugging and testing APIs straight from OpenAPI documents, with an interactive terminal UI and scriptable commands with JSON output.',
+      es: 'Cliente HTTP local para depurar y probar APIs directamente desde documentos OpenAPI, con una interfaz de terminal interactiva y comandos automatizables con salida JSON.',
+    },
+    tech: ['Go', 'OpenAPI', 'TUI', 'CLI'],
+    repo: 'github.com/KKogaa/rio',
+  },
+  {
+    name: 'wits',
+    desc: {
+      en: 'Image search engine that finds images from a text or an image query: a Go search service, a Python service that turns images and text into vectors, and Elasticsearch, with MinIO for storage.',
+      es: 'Motor de búsqueda de imágenes a partir de un texto o de otra imagen: un servicio de búsqueda en Go, un servicio en Python que convierte imágenes y texto en vectores, y Elasticsearch, con MinIO como almacenamiento.',
+    },
+    tech: ['Go', 'Python', 'FastAPI', 'Hugging Face', 'Elasticsearch', 'MinIO'],
+    repo: 'github.com/KKogaa/wits',
+  },
 ]
 
 /** Surfaced on its own line: a gating criterion for remote and cross-border roles. */
@@ -259,4 +342,4 @@ export const profile = {
 }
 
 /** Order mirrors the page's scroll order. */
-export const navItems: Section[] = ['home', 'experience', 'skills', 'education', 'contact']
+export const navItems: Section[] = ['home', 'experience', 'projects', 'skills', 'education', 'contact']

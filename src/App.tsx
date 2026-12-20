@@ -4,6 +4,7 @@ import {
   type Lang,
   type Section,
   skills,
+  projects,
   certificates,
   languages,
   summary,
@@ -108,8 +109,15 @@ function App() {
 
   return (
     <div className="min-h-screen bg-black text-ink">
+      <a
+        href="#experience"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-accent focus:text-white text-sm"
+      >
+        {t.a11y.skip}
+      </a>
+
       {/* ---- Nav: translucent, hairline-bottomed, collapses to a sheet on mobile ---- */}
-      <nav className="fixed top-0 inset-x-0 z-50 h-12 bg-black/70 backdrop-blur-2xl border-b border-hairline">
+      <nav aria-label={t.a11y.mainNav} className="fixed top-0 inset-x-0 z-50 h-12 bg-black/70 backdrop-blur-2xl border-b border-hairline">
         <div className="mx-auto max-w-5xl h-full px-5 flex items-center justify-between">
           <button onClick={() => go('home')} className="text-sm font-semibold tracking-tight hover:text-white transition">
             Andrés Koga
@@ -120,6 +128,7 @@ function App() {
               <button
                 key={s}
                 onClick={() => go(s)}
+                aria-current={active === s ? 'true' : undefined}
                 className={`text-xs transition-colors ${active === s ? 'text-ink' : 'text-muted hover:text-ink'}`}
               >
                 {t.nav[s]}
@@ -127,6 +136,8 @@ function App() {
             ))}
             <button
               onClick={() => setLang((l) => (l === 'en' ? 'es' : 'en'))}
+              aria-label={t.a11y.switchLang}
+              lang={lang === 'en' ? 'es' : 'en'}
               className="text-xs text-muted hover:text-ink transition-colors border border-hairline rounded-full px-2.5 py-1"
             >
               {lang === 'en' ? 'ES' : 'EN'}
@@ -136,8 +147,9 @@ function App() {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden text-muted hover:text-ink p-1 -mr-1"
-            aria-label="Menu"
+            aria-label={t.a11y.menu}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
               <path
@@ -149,7 +161,7 @@ function App() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden bg-black/95 backdrop-blur-2xl border-b border-hairline">
+          <div id="mobile-menu" className="md:hidden bg-black/95 backdrop-blur-2xl border-b border-hairline">
             <div className="flex flex-col px-5 py-3">
               {navItems.map((s) => (
                 <button
@@ -164,6 +176,7 @@ function App() {
               ))}
               <button
                 onClick={() => setLang((l) => (l === 'en' ? 'es' : 'en'))}
+                lang={lang === 'en' ? 'es' : 'en'}
                 className="py-3 text-left text-sm text-accent"
               >
                 {lang === 'en' ? 'Español' : 'English'}
@@ -173,6 +186,7 @@ function App() {
         )}
       </nav>
 
+      <main>
       {/* ---- Hero ---- */}
       <section id="home" className="min-h-screen flex items-center justify-center px-5">
         {/* Rendered eagerly, not gated on the observer: this is the LCP element. */}
@@ -220,15 +234,69 @@ function App() {
                       </li>
                     ))}
                   </ul>
-                  <div className="flex flex-wrap gap-2 mt-6">
+                  <ul className="flex flex-wrap gap-2 mt-6" aria-label={t.resume.tech}>
                     {job.tech.map((tech: string) => (
-                      <span
+                      <li
                         key={tech}
                         className="px-3 py-1 rounded-full text-xs text-muted bg-surface border border-hairline"
                       >
                         {tech}
-                      </span>
+                      </li>
                     ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---- Side projects ---- */}
+      <section id="projects" className="py-28 sm:py-40 px-5 border-t border-hairline">
+        <div className="mx-auto max-w-5xl">
+          <div className="max-w-3xl mx-auto">
+            <SectionTitle>{t.projects.title}</SectionTitle>
+          </div>
+          <Reveal>
+            <p className="max-w-3xl mx-auto text-muted text-[15px] -mt-6 sm:-mt-10 mb-12">{t.projects.intro}</p>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {projects.map((p, i) => (
+              <Reveal key={p.name} delay={(i % 2) * 60} className="h-full">
+                <article className="h-full flex flex-col rounded-2xl border border-hairline bg-surface p-6 sm:p-7">
+                  <h3 className="headline text-xl mb-3">{p.name}</h3>
+                  <p className="text-muted text-[15px] leading-relaxed mb-5">{p.desc[lang]}</p>
+                  <ul className="flex flex-wrap gap-2 mb-6" aria-label={t.resume.tech}>
+                    {p.tech.map((tech) => (
+                      <li
+                        key={tech}
+                        className="px-3 py-1 rounded-full text-xs text-muted bg-black border border-hairline"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex gap-5 text-sm">
+                    <a
+                      href={`https://${p.repo}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:opacity-80 transition"
+                    >
+                      {t.projects.code} <span className="sr-only">— {p.name}</span>
+                      <span aria-hidden> ↗</span>
+                    </a>
+                    {p.live && (
+                      <a
+                        href={p.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent hover:opacity-80 transition"
+                      >
+                        {t.projects.live} <span className="sr-only">— {p.name}</span>
+                        <span aria-hidden> ↗</span>
+                      </a>
+                    )}
                   </div>
                 </article>
               </Reveal>
@@ -339,6 +407,8 @@ function App() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <footer className="border-t border-hairline py-10 px-5 text-center">
         <p className="text-muted text-xs">
