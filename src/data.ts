@@ -1,3 +1,5 @@
+import photo240 from './assets/andres-240.webp'
+import photo480 from './assets/andres-480.webp'
 import comecuenta800 from './assets/projects/comecuenta-800.webp'
 import comecuenta1560 from './assets/projects/comecuenta-1560.webp'
 import extractoDiagram from './assets/projects/extracto.svg'
@@ -474,6 +476,16 @@ export const headline: { en: string; es: string } = {
 export const summary: { en: string; es: string } = {
   en: 'I build fintech products at the innovation center of BCP, Peru’s largest bank: cross-border remittances across four countries, a conversational AI assistant on WhatsApp, and an automated reconciliation platform.',
   es: 'Desarrollo productos fintech en el centro de innovación del BCP: remesas internacionales en cuatro países, un asistente de IA conversacional en WhatsApp y una plataforma de conciliación automatizada.',
+}
+
+/** Profile photo for the hero, cropped square and shown as a circle. */
+export const photo = {
+  src: photo480,
+  srcSet: `${photo240} 240w, ${photo480} 480w`,
+  alt: {
+    en: 'Andrés Koga smiling with his arms crossed in an open-plan office.',
+    es: 'Andrés Koga sonriendo con los brazos cruzados en una oficina abierta.',
+  },
 }
 
 export const profile = {

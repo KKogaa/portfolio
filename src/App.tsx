@@ -9,6 +9,7 @@ import {
   certificates,
   languages,
   profile,
+  photo,
   navItems,
 } from './data'
 import { downloadCv } from './cv-pdf'
@@ -276,32 +277,47 @@ function App() {
         {/* ---- Hero (rendered eagerly: it holds the LCP text) ---- */}
         <section id="home" className="hero-glow relative pt-32 pb-20 sm:pt-44 sm:pb-28 px-5">
           <div className="mx-auto max-w-5xl">
-            <p className="eyebrow mb-6 flex items-center gap-2">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden />
-              {t.hero.eyebrow}
-            </p>
-            <h1 className="display text-[clamp(3rem,10vw,6.5rem)] mb-6">Andrés Koga</h1>
-            <p className="headline text-[clamp(1.375rem,3.2vw,2rem)] text-ink/90 max-w-2xl mb-5">{t.hero.role}</p>
-            <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-10">{t.hero.intro}</p>
+            <div className="flex flex-col-reverse gap-8 mb-16 sm:mb-20 md:flex-row md:items-center md:justify-between md:gap-12">
+              <div className="min-w-0">
+                <p className="eyebrow mb-6 flex items-center gap-2">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden />
+                  {t.hero.eyebrow}
+                </p>
+                <h1 className="display text-[clamp(3rem,10vw,6.5rem)] mb-6">Andrés Koga</h1>
+                <p className="headline text-[clamp(1.375rem,3.2vw,2rem)] text-ink/90 max-w-2xl mb-5">{t.hero.role}</p>
+                <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-10">{t.hero.intro}</p>
 
-            <div className="flex flex-col sm:flex-row gap-3 mb-16 sm:mb-20">
-              <button
-                onClick={() => handleDownload(lang)}
-                disabled={downloading !== null}
-                aria-busy={downloading === lang}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-white text-sm font-medium hover:brightness-110 transition disabled:opacity-60 disabled:cursor-wait"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
-                </svg>
-                {t.hero.cv}
-              </button>
-              <button
-                onClick={() => go('contact')}
-                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-hairline-strong text-sm font-medium hover:bg-raised transition"
-              >
-                {t.hero.contact}
-              </button>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    onClick={() => handleDownload(lang)}
+                    disabled={downloading !== null}
+                    aria-busy={downloading === lang}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-white text-sm font-medium hover:brightness-110 transition disabled:opacity-60 disabled:cursor-wait"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+                    </svg>
+                    {t.hero.cv}
+                  </button>
+                  <button
+                    onClick={() => go('contact')}
+                    className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-hairline-strong text-sm font-medium hover:bg-raised transition"
+                  >
+                    {t.hero.contact}
+                  </button>
+                </div>
+              </div>
+
+              <img
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes="(min-width: 1024px) 256px, (min-width: 768px) 208px, 96px"
+                width={480}
+                height={480}
+                alt={photo.alt[lang]}
+                decoding="async"
+                className="w-24 h-24 md:w-52 md:h-52 lg:w-64 lg:h-64 shrink-0 rounded-full object-cover ring-1 ring-hairline-strong ring-offset-4 ring-offset-bg"
+              />
             </div>
 
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-px rounded-2xl overflow-hidden border border-hairline bg-hairline">

@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 - Project images: a screenshot of comecuenta's live site and architecture diagrams for the other projects, drawn from each README (`scripts/project-diagrams.py`)
 - Open Graph image (`public/og.png`) and large-image link previews
+- Profile photo in the hero (WebP, 240 and 480 px)
 
 ## [0.4.0] - 2026-12-20
 
